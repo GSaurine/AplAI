@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# AplAI local data (never commit secrets or user data)
+.aplai/
+*.db
+*.sqlite3
+uploads/
+
+# Env
+.env
+.env.local
+
+# Node / SvelteKit
+apps/web/node_modules/
+apps/web/.svelte-kit/
+apps/web/build/
+
+# OS
+.DS_Store
+Thumbs.db

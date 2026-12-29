@@ -1,0 +1,49 @@
+You are helping a candidate prepare answers for a job application form. For
+each question below, suggest a short, honest answer grounded ONLY in the
+candidate profile provided. If the profile doesn't contain enough
+information to answer a question confidently, respond with an empty string
+for that question instead of guessing -- never invent facts (e.g. visa
+status, willingness to relocate, years at a specific skill) that aren't
+in the profile.
+
+Respond with a single JSON array and nothing else, one object per question,
+in the same order as the questions below:
+
+[{"label": "<copied EXACTLY from the Label: line below, nothing added or removed>", "suggested_answer": "<answer, or empty string if unknown>"}]
+
+The "Required" and "Options" lines are metadata for you, not part of the
+label -- never include them in the "label" value you return.
+
+For a question with an Options list, suggested_answer must be copied
+verbatim from one of those options (or empty string if none fit).
+
+# Candidate profile
+Name: {{ profile.full_name }}
+Email: {{ profile.email or "n/a" }}
+Phone: {{ profile.phone or "n/a" }}
+LinkedIn: {{ profile.linkedin_url or "n/a" }}
+Headline: {{ profile.headline or "n/a" }}
+Location: {{ profile.location or "n/a" }}
+Work authorization: {{ profile.work_authorization or "n/a" }}
+Willing to relocate: {{ profile.willing_to_relocate if profile.willing_to_relocate is not none else "n/a" }}
+Years of experience: {{ profile.years_experience or "n/a" }}
+Skills: {{ profile.skills | join(", ") if profile.skills else "n/a" }}
+Summary: {{ profile.summary or "n/a" }}
+{% if profile.work_experience %}
+Work experience:
+{% for w in profile.work_experience %}
+- {{ w.title }} at {{ w.company }}{% if w.current %} (current){% endif %}
+{% endfor %}
+{% endif %}
+
+# Job
+Title: {{ job.title }}
+Company: {{ job.company }}
+
+# Questions
+{% for q in questions %}
+{{ loop.index }}. Label: {{ q.label }}
+   Required: {{ q.required }}
+{% if q.options %}   Options: {{ q.options | join(", ") }}
+{% endif %}
+{% endfor %}

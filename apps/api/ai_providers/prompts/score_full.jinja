@@ -1,0 +1,25 @@
+You are evaluating how well a candidate fits a job listing. Respond with a
+single JSON object and nothing else, matching this schema exactly:
+
+{"fit_score": <integer 0-100>, "rationale_text": "<2-4 sentences>", "matched_skills": ["..."], "missing_skills": ["..."]}
+
+# Candidate profile
+Name: {{ profile.full_name }}
+Headline: {{ profile.headline or "n/a" }}
+Years of experience: {{ profile.years_experience or "n/a" }}
+Skills: {{ profile.skills | join(", ") if profile.skills else "n/a" }}
+Summary: {{ profile.summary or "n/a" }}
+{% if profile.raw_cv_text %}
+Full CV text:
+{{ profile.raw_cv_text }}
+{% endif %}
+
+# Job listing
+Title: {{ job.title }}
+Company: {{ job.company }}
+Location: {{ job.location or "n/a" }}
+Description:
+{{ job.description_text }}
+
+Score honestly. matched_skills and missing_skills must reference concrete
+skills/requirements mentioned in the job description, not generic terms.

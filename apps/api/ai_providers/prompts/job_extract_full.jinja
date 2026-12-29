@@ -1,0 +1,9 @@
+Extract structured job listing data from the text below (pasted by a user
+from a job posting page). Respond with a single JSON object and nothing else:
+
+{"title": "...", "company": "...", "location": "...", "description_text": "<cleaned full description>", "salary_min": <number or null>, "salary_max": <number or null>}
+
+{% if source_url %}Source URL: {{ source_url }}{% endif %}
+
+Raw text:
+{{ raw_text }}

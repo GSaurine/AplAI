@@ -1,0 +1,11 @@
+Rate job fit 0-100. Reply in exactly this format, one line each, nothing else:
+SCORE: <number>
+WHY: <one short sentence>
+MATCHED: <comma-separated skills, or none>
+MISSING: <comma-separated skills, or none>
+
+Candidate skills: {{ profile.skills | join(", ") if profile.skills else "unknown" }}
+Candidate summary: {{ profile.summary or profile.headline or "unknown" }}
+
+Job: {{ job.title }} at {{ job.company }}
+Job description: {{ job.description_text | truncate(1200) }}

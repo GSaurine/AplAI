@@ -1,0 +1,8 @@
+Extract job info from this text. Reply in exactly this format:
+TITLE: <job title>
+COMPANY: <company name>
+LOCATION: <location, or unknown>
+DESCRIPTION: <cleaned description, a few sentences>
+
+Text:
+{{ raw_text | truncate(2500) }}

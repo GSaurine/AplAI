@@ -1,0 +1,14 @@
+Answer each numbered question below using ONLY the candidate info given. If
+you don't know, leave it blank after "ANSWER:". Reply with exactly one line
+per question, in order, formatted like this and nothing else:
+ANSWER: <short answer, or blank>
+
+Candidate: {{ profile.full_name }}, email: {{ profile.email or "n/a" }}, phone: {{ profile.phone or "n/a" }}
+Skills: {{ profile.skills | join(", ") if profile.skills else "n/a" }}
+Location: {{ profile.location or "n/a" }}, work authorization: {{ profile.work_authorization or "n/a" }}
+Job: {{ job.title }} at {{ job.company }}
+
+Questions:
+{% for q in questions %}
+{{ loop.index }}. {{ q.label }}{% if q.options %} (choose one: {{ q.options | join(", ") }}){% endif %}
+{% endfor %}

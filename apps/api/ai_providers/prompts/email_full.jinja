@@ -1,0 +1,32 @@
+Draft a {{ tone }} outreach email from the candidate below applying for the
+job below. Respond with a single JSON object and nothing else:
+
+{"subject": "<subject line>", "body_text": "<full email body, plain text, signed with the candidate's real name>"}
+
+Rules:
+- The email must be honest and specific to this job listing; do not invent
+  experience the candidate doesn't have.
+- Never impersonate anyone other than the candidate; always sign with
+  {{ profile.full_name }}.
+- Keep it concise (under 200 words).
+
+# Candidate
+Name: {{ profile.full_name }}
+Headline: {{ profile.headline or "n/a" }}
+Summary: {{ profile.summary or "n/a" }}
+Key skills: {{ profile.skills | join(", ") if profile.skills else "n/a" }}
+
+# Job
+Title: {{ job.title }}
+Company: {{ job.company }}
+Description:
+{{ job.description_text }}
+
+{% if contact %}
+# Recipient
+Name: {{ contact.name }}
+Title: {{ contact.title or "n/a" }}
+Address the email to them by name.
+{% else %}
+No specific recipient name is known; address it generically to the hiring team.
+{% endif %}

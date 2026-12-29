@@ -1,0 +1,8 @@
+Write a short {{ tone }} job application email. Reply in exactly this format:
+SUBJECT: <subject line>
+BODY:
+<email body, under 150 words, signed with {{ profile.full_name }}>
+
+Candidate: {{ profile.full_name }}, skills: {{ profile.skills | join(", ") if profile.skills else "n/a" }}
+Job: {{ job.title }} at {{ job.company }}
+{% if contact %}Recipient name: {{ contact.name }}{% else %}No recipient name known, address the hiring team.{% endif %}

@@ -1,0 +1,28 @@
+Extract structured profile data from the CV text below, so it can be reused
+to help fill out job application forms. Respond with a single JSON object
+and nothing else, matching this schema:
+
+{
+  "full_name": "...",
+  "email": "...",
+  "phone": "...",
+  "location": "...",
+  "headline": "...",
+  "summary": "...",
+  "linkedin_url": "...",
+  "skills": ["..."],
+  "years_experience": <number or null>,
+  "work_experience": [
+    {"company": "...", "title": "...", "location": "...", "start_date": "...", "end_date": "...", "current": <true|false>, "description": "..."}
+  ],
+  "education": [
+    {"school": "...", "degree": "...", "field_of_study": "...", "start_date": "...", "end_date": "..."}
+  ]
+}
+
+Use null (or an empty list) for anything you cannot determine. Do not invent
+information. List work_experience and education entries in reverse
+chronological order (most recent first), matching how they appear in the CV.
+
+CV text:
+{{ raw_text }}
